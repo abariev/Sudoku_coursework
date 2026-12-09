@@ -11,6 +11,7 @@ describe('Button', () => {
     render(<Button onClick={handleClick}>Начать игру</Button>)
 
     const button = screen.getByRole('button', { name: 'Начать игру' })
+
     expect(button).toHaveClass('primary')
 
     await user.click(button)
@@ -28,6 +29,7 @@ describe('Button', () => {
     )
 
     const button = screen.getByRole('button', { name: 'Удалить' })
+
     expect(button).toBeDisabled()
     expect(button).toHaveClass('danger')
 

@@ -70,7 +70,7 @@ Sudoku-game/
 | `typescript` | `~5.9.3` | Статическая типизация (строгий режим, запрет `any`) |
 | `vite` | `^7.1.11` | Dev-сервер и продакшен-сборка обоих проектов |
 | `@vitejs/plugin-react` | `^5.0.4` | Поддержка React Fast Refresh и JSX в Vite |
-| `vite-plugin-dts` | `^4.2.1` | Генерация `.d.ts` файлов при сборке `ui-library` |
+| `vite-plugin-dts` | `^5.1.2` | Генерация `.d.ts` файлов при сборке `ui-library` |
 | `eslint` | `^9.36.0` | Статический анализ кода и проверка стиля |
 | `@eslint/js`, `typescript-eslint` | `^9.36.0` / `^8.45.0` | Правила линтинга для JS и TypeScript |
 | `eslint-plugin-import` | `^2.32.0` | Контроль порядка и группировки импортов |

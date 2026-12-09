@@ -19,6 +19,7 @@ export const NumberPanel = ({
       <div className={styles.buttons}>
         {DIGITS.map((digit) => {
           const isDisabled = (usedCounts[digit] ?? 0) >= 9
+
           return (
             <Button
               key={digit}
