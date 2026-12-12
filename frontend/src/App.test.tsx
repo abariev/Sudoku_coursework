@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
@@ -5,7 +6,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { AppRoutes } from './App'
 
 describe('AppRoutes', () => {
-  it('renders home page and navigates to game page with difficulty param', async () => {
+  it('renders home and starts a game at the selected difficulty', async () => {
     const user = userEvent.setup()
 
     render(
@@ -18,11 +19,12 @@ describe('AppRoutes', () => {
 
     await user.click(screen.getByRole('button', { name: 'Средний уровень' }))
     expect(
-      screen.getByRole('heading', { name: 'Игровая партия (medium)' })
+      screen.getByRole('heading', { name: 'Игровая партия: Средний' })
     ).toBeInTheDocument()
+    expect(screen.getAllByRole('gridcell')).toHaveLength(81)
   })
 
-  it('redirects unauthenticated user from /profile to /login', () => {
+  it('redirects an unauthenticated user from profile to login', () => {
     render(
       <MemoryRouter initialEntries={['/profile']}>
         <AppRoutes />
@@ -34,7 +36,7 @@ describe('AppRoutes', () => {
     ).toBeInTheDocument()
   })
 
-  it('renders 404 page for unknown route', () => {
+  it('renders a 404 page for an unknown route', () => {
     render(
       <MemoryRouter initialEntries={['/unknown-route']}>
         <AppRoutes />

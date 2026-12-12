@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 import { Button } from '@sudoku-app/ui-library'
 
@@ -8,10 +8,19 @@ export interface LayoutProps {
 }
 
 export const Layout = ({ isAuthenticated, onToggleAuth }: LayoutProps) => {
+  const { pathname } = useLocation()
+  const mainClassName = pathname.startsWith('/game/')
+    ? 'main main--game'
+    : 'main'
+
   return (
     <div className="layout">
       <header className="header">
-        <nav className="nav">
+        <NavLink className="brand" to="/" aria-label="Судоку — главная">
+          <span className="brand-mark">9</span>
+          <span>Судоку</span>
+        </NavLink>
+        <nav className="nav" aria-label="Основная навигация">
           <NavLink to="/" end>
             Главная
           </NavLink>
@@ -25,12 +34,12 @@ export const Layout = ({ isAuthenticated, onToggleAuth }: LayoutProps) => {
         </Button>
       </header>
 
-      <main className="main">
+      <main className={mainClassName}>
         <Outlet />
       </main>
 
       <footer className="footer">
-        Веб-приложение Судоку — каркас курсового проекта
+        Судоку · MVP курсового проекта
       </footer>
     </div>
   )
