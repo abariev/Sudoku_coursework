@@ -1,8 +1,9 @@
 .panel {
-  border: 2px dashed #6b7280;
-  border-radius: 8px;
-  padding: 16px;
-  background-color: #f9fafb;
+  padding: 18px;
+  border: 1px solid #d4dfda;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(26 55 48 / 7%);
 }
 
 .buttons {
@@ -10,4 +11,19 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 12px;
+}
+
+.buttons button {
+  min-width: 42px;
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: 14px;
+  }
+
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }

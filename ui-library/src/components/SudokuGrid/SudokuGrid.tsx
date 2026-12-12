@@ -1,5 +1,4 @@
 import { type CellData, type CellPosition } from '../../types'
-import { Button } from '../Button/Button'
 
 import styles from './SudokuGrid.module.css'
 
@@ -14,19 +13,49 @@ export const SudokuGrid = ({
   selectedCell,
   onCellSelect
 }: SudokuGridProps) => {
-  const selectedLabel = selectedCell
-    ? `Выбрана ячейка [${selectedCell.row}, ${selectedCell.col}]`
-    : 'Ячейка не выбрана'
-
   return (
-    <div className={styles.placeholder} data-testid="sudoku-grid">
-      <strong>Компонент SudokuGrid (заглушка)</strong>
-      <p className={styles.info}>
-        Здесь будет отображаться игровое поле 9×9 (строк в данных: {grid.length}). {selectedLabel}.
-      </p>
-      <Button variant="secondary" onClick={() => onCellSelect(0, 0)}>
-        Выбрать ячейку (0, 0)
-      </Button>
+    <div
+      className={styles.board}
+      role="grid"
+      aria-label="Игровое поле Судоку"
+      data-testid="sudoku-grid"
+    >
+      {grid.map((row, rowIndex) => (
+        <div className={styles.row} role="row" key={rowIndex}>
+          {row.map((cell, colIndex) => {
+            const isSelected =
+              selectedCell?.row === rowIndex && selectedCell.col === colIndex
+            const valueLabel =
+              cell.value === null
+                ? 'пусто'
+                : 'значение ' + String(cell.value)
+            const selectedClass = isSelected ? styles.selected : ''
+
+            return (
+              <button
+                type="button"
+                role="gridcell"
+                aria-label={
+                  'Строка ' +
+                  String(rowIndex + 1) +
+                  ', столбец ' +
+                  String(colIndex + 1) +
+                  ', ' +
+                  valueLabel
+                }
+                aria-selected={isSelected}
+                className={[styles.cell, styles[cell.state], selectedClass]
+                  .filter(Boolean)
+                  .join(' ')}
+                key={colIndex}
+                onClick={() => onCellSelect(rowIndex, colIndex)}
+              >
+                {cell.value}
+              </button>
+            )
+          })}
+        </div>
+      ))}
     </div>
   )
 }

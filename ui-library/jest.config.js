@@ -17,5 +17,14 @@ export default {
         }
       }
     ]
+  },
+  collectCoverageFrom: ['src/components/SudokuGrid/SudokuGrid.tsx'],
+  coverageThreshold: {
+    './src/components/SudokuGrid/SudokuGrid.tsx': {
+      branches: 90,
+      functions: 90,
+      lines: 90,
+      statements: 90
+    }
   }
 }
