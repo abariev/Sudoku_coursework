@@ -58,10 +58,17 @@ const renderGame = () =>
 describe('GamePage main scenario', () => {
   beforeEach(() => {
     window.localStorage.clear()
+    jest.useFakeTimers()
+  })
+
+  afterEach(() => {
+    jest.useRealTimers()
   })
 
   it('accepts input, reports and clears a conflict, completes the game and saves history', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({
+      advanceTimers: (milliseconds) => jest.advanceTimersByTime(milliseconds)
+    })
     const demoPuzzle = createDemoPuzzle('easy')
 
     renderGame()
