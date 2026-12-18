@@ -30,6 +30,11 @@ export interface GamePageProps {
 
 type GameStatus = 'playing' | 'completed'
 
+const confirmLeaveGame = (): boolean =>
+  window.confirm(
+    'При переходе на другую страницу текущая партия сбросится. Продолжить?'
+  )
+
 const makeGameId = (): string => {
   return (
     Date.now().toString(36) +
@@ -67,6 +72,57 @@ export const GamePage = ({
     }, 1000)
 
     return () => window.clearInterval(timerId)
+  }, [status, validRoute])
+
+  useEffect(() => {
+    if (status !== 'playing' || !validRoute) {
+      return
+    }
+
+    const handleLinkClick = (event: MouseEvent): void => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      ) {
+        return
+      }
+
+      const link = event.target.closest<HTMLAnchorElement>('a[href]')
+
+      if (
+        !link ||
+        link.hasAttribute('download') ||
+        (link.target && link.target.toLowerCase() !== '_self')
+      ) {
+        return
+      }
+
+      const next = new URL(link.href)
+      const current = new URL(window.location.href)
+
+      if (
+        (next.protocol !== 'http:' && next.protocol !== 'https:') ||
+        (next.origin === current.origin &&
+          next.pathname === current.pathname &&
+          next.search === current.search)
+      ) {
+        return
+      }
+
+      if (!confirmLeaveGame()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+    }
+
+    document.addEventListener('click', handleLinkClick, true)
+
+    return () => document.removeEventListener('click', handleLinkClick, true)
   }, [status, validRoute])
 
   const conflicts = useMemo(() => getConflictingCells(values), [values])
